@@ -1,0 +1,125 @@
+[
+  {
+    "name": "Blockchain Info Stats Scraper",
+    "description": "Collect Blockchain.com Stats records and export market price usd, hash rate, total fees btc, n btc mined, n tx, n blocks mined as structured JSON, CSV or Excel data.",
+    "version": "1.0.2",
+    "url": "https://apify-blockchain-info-stats-scraper-a2a.example.com/a2a",
+    "agent_card_url": "https://apify-blockchain-info-stats-scraper-a2a.example.com/.well-known/agent-card.json",
+    "capabilities": [
+      {
+        "name": "get_stats",
+        "description": "Run the public Blockchain Info Stats Scraper Apify Actor against https://api.blockchain.info/stats and return the current snapshot row: market_price_usd, hash_rate, total_fees_btc, n_btc_mined, n_tx, n_blocks_mined, minutes_between_blocks, totalbc, n_blocks_total, estimated_transaction_volume_usd, blocks_size, miners_revenue_usd, nextretarget, difficulty, estimated_btc_sent, miners_revenue_btc, total_btc_sent, trade_volume_btc, trade_volume_usd, timestamp, source, scraped_at. Input maps to maxResults (1 to 1000, default 1). No login or API key is needed. A FAILED, ABORTED or TIMED-OUT Actor run ends the A2A task TASK_STATE_FAILED with the run message.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1,
+              "description": "Maximum Blockchain.com Stats records saved to the default dataset, 1 to 1000. The source returns one current snapshot row per run, so 1 is the useful default."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One Blockchain.com Stats snapshot row with fields market_price_usd, hash_rate, total_fees_btc, n_btc_mined, n_tx, n_blocks_mined, minutes_between_blocks, totalbc, n_blocks_total, estimated_transaction_volume_usd, blocks_size, miners_revenue_usd, nextretarget, difficulty, estimated_btc_sent, miners_revenue_btc, total_btc_sent, trade_volume_btc, trade_volume_usd, timestamp, source, scraped_at. Missing values are null."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "skill",
+            "input",
+            "count",
+            "items",
+            "runId",
+            "datasetId",
+            "source"
+          ]
+        }
+      },
+      {
+        "name": "stats_summary",
+        "description": "Run the same stats fetch and return deterministic aggregates computed only from returned rows: row_count, per-field count/min/max/mean/sum for every numeric field, field coverage counts, and the mean market_price_usd. No figure is estimated; missing values stay null.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1,
+              "description": "Maximum Blockchain.com Stats records saved to the default dataset, 1 to 1000. The source returns one current snapshot row per run, so 1 is the useful default."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One Blockchain.com Stats snapshot row with fields market_price_usd, hash_rate, total_fees_btc, n_btc_mined, n_tx, n_blocks_mined, minutes_between_blocks, totalbc, n_blocks_total, estimated_transaction_volume_usd, blocks_size, miners_revenue_usd, nextretarget, difficulty, estimated_btc_sent, miners_revenue_btc, total_btc_sent, trade_volume_btc, trade_volume_usd, timestamp, source, scraped_at. Missing values are null."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "skill",
+            "input",
+            "count",
+            "items",
+            "runId",
+            "datasetId",
+            "source"
+          ]
+        }
+      }
+    ]
+  }
+]

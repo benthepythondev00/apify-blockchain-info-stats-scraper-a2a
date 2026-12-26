@@ -1,0 +1,26 @@
+[
+  {
+    "market_price_usd": 48005.02,
+    "hash_rate": 13389579094.479506,
+    "total_fees_btc": -625000000,
+    "n_btc_mined": 625000000,
+    "n_tx": 12984,
+    "n_blocks_mined": 2,
+    "minutes_between_blocks": 8.0,
+    "totalbc": 2012439062500000,
+    "n_blocks_total": 979805,
+    "estimated_transaction_volume_usd": 14904131.484751634,
+    "blocks_size": 3210261,
+    "miners_revenue_usd": 0.0,
+    "nextretarget": 981791,
+    "difficulty": 134676186573113,
+    "estimated_btc_sent": 31047026925,
+    "miners_revenue_btc": 0,
+    "total_btc_sent": 512806515705,
+    "trade_volume_btc": 3700.93,
+    "trade_volume_usd": 177663218.6686,
+    "timestamp": 1797158338000.0,
+    "source": "Blockchain.com Stats",
+    "scraped_at": "2026-12-26T10:05:00+00:00"
+  }
+]

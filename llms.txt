@@ -1,0 +1,15 @@
+# Blockchain Info Stats A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the Blockchain Info Stats Scraper Apify Actor. Returns the current Blockchain.com Stats snapshot: Bitcoin market price USD, hash rate, difficulty, miners revenue and transaction counts. Live product: https://apify.com/benthepythondev/blockchain-info-stats-scraper
+
+## Discovery
+- Agent Card: /.well-known/agent-card.json (served by this server; committed copy in this repository)
+- Multi-agent catalog: /.well-known/agents.json
+- JSON-RPC endpoint: POST /a2a with A2A-Version: 1.0 header
+
+## Skills
+- blockchain.get_stats: fetch the current stats snapshot row (market_price_usd, hash_rate, difficulty, miners_revenue_usd, n_tx, n_blocks_mined, timestamp, source, scraped_at). Input: {"maxResults": 1}.
+- blockchain.stats_summary: deterministic numeric aggregates (count/min/max/mean/sum and field coverage) computed only from returned rows.
+
+## Live product
+- https://apify.com/benthepythondev/blockchain-info-stats-scraper — pay-per-event pricing, $0.00005 start + $0.003 per result record (Free tier list prices at snapshot time; see product page).
